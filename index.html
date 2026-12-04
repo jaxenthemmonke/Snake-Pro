@@ -10,6 +10,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="snake: pro">
 <link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="snake: pro">
+<meta property="og:description" content="The snake game that's actually fun. 4 modes, 20 skins, 34 trophies.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
@@ -70,8 +74,9 @@ button:focus-visible,label:focus-within{outline:3px solid var(--skin);outline-of
 .modes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:min(100%,320px)}
 .modes button{padding:8px 4px;min-height:58px;border-radius:14px;background:var(--card);font-weight:600;font-size:15px;line-height:1.2}
 .modes button small{display:block;font-weight:400;font-size:13px;color:var(--dim)}
-.modes button[aria-pressed=true]{background:var(--skin);color:#13240f}
-.modes button[aria-pressed=true] small{color:#13240fb0}
+.modes button[aria-pressed=true]{background:var(--skin);color:var(--onskin,#13240f)}
+.modes button[aria-pressed=true] small{color:var(--onskin,#13240f);opacity:.75}
+#menu>.ver{bottom:auto;margin-top:2px}
 .ver{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 10px);font-size:13px;color:var(--dim)}
 /* game */
 #game{gap:12px;touch-action:none}
@@ -165,9 +170,9 @@ input[type=range]{width:min(170px,40vw);accent-color:var(--skin);height:32px}
 .logo.boing{animation:boing .45s cubic-bezier(.3,1.6,.5,1)}@keyframes boing{30%{transform:scale(1.08,.92)}60%{transform:scale(.96,1.05)}}
 #mplay{animation:breathe 2.6s ease-in-out infinite}@keyframes breathe{50%{box-shadow:0 6px 0 var(--acc2),0 0 0 8px color-mix(in srgb,var(--acc) 22%,transparent)}}
 .stat b.bump{animation:bump .28s cubic-bezier(.3,1.8,.5,1)}@keyframes bump{40%{transform:scale(1.35);color:var(--skin)}}
-#trophy{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translate(-50%,-140%);z-index:45;display:flex;align-items:center;gap:12px;
-  background:var(--card);color:var(--ink);padding:10px 18px 10px 12px;border-radius:16px;box-shadow:0 10px 30px #0007,inset 0 0 0 2px #ffc93c;transition:transform .45s cubic-bezier(.3,1.4,.5,1);pointer-events:none;max-width:92vw}
-#trophy.show{transform:translate(-50%,0)}
+#trophy{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translate(-50%,calc(-100% - env(safe-area-inset-top) - 30px));visibility:hidden;z-index:45;display:flex;align-items:center;gap:12px;
+  background:var(--card);color:var(--ink);padding:10px 18px 10px 12px;border-radius:16px;box-shadow:0 10px 30px #0007,inset 0 0 0 2px #ffc93c;transition:transform .45s cubic-bezier(.3,1.4,.5,1),visibility 0s .45s;pointer-events:none;max-width:92vw}
+#trophy.show{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.3,1.4,.5,1),visibility 0s}
 #trophy small{display:block;font-size:13px;color:#ffc93c;font-weight:600}#trophy b{font-size:16px}
 .cup{width:34px;height:34px;flex:none}
 #hint{position:relative;display:flex;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:10px 8px 10px 14px;width:min(100%,320px);font-size:14px;color:var(--ink);box-shadow:0 4px 0 #0005}
@@ -283,7 +288,7 @@ input[type=range]{width:min(170px,40vw);accent-color:var(--skin);height:32px}
     <button class="sec" id="mset">Settings</button>
     <div class="mrow"><button class="sec" id="mlb">Leaderboard</button><button class="sec" id="mst">Trophies</button><button class="sec" id="mhow">How to play</button></div>
   </div>
-  <div class="ver">v2.6</div>
+  <div class="ver">v2.7</div>
 </section>
 
 <section class="screen" id="game" hidden>
@@ -460,7 +465,7 @@ let best=store.get('sp_best',{}),games=store.get('sp_games',{});
 let T=THEMES[cfg.theme]||THEMES.moss;
 function applyTheme(){T=THEMES[cfg.theme]||THEMES.moss;const s=document.documentElement.style,k=SKINS[cfg.skin]||SKINS.lime;
   for(const p of['bg','bg2','card','card2','ink','dim','acc','acc2','f1','f2','b1'])s.setProperty('--'+p,T[p]);
-  s.setProperty('--skin',k[1]);s.setProperty('--skin2',k[2]);document.documentElement.style.colorScheme=cfg.theme==='paper'?'light':'dark';
+  s.setProperty('--skin',k[1]);s.setProperty('--skin2',k[2]);{const h=k[1].slice(1),c=[0,2,4].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}),L=.2126*c[0]+.7152*c[1]+.0722*c[2];s.setProperty('--onskin',L>.22?'#111':'#fff')}document.documentElement.style.colorScheme=cfg.theme==='paper'?'light':'dark';
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=T.bg}
 applyTheme();
 
@@ -783,8 +788,8 @@ $('mst').onclick=()=>{paintStats();show('stats')};$('stdone').onclick=()=>show('
 /* ---------------- LOGO BOUNCE, INSTALL HINT, WHAT'S NEW ---------------- */
 for(const el of document.querySelectorAll('.logo'))el.addEventListener('click',()=>bump2(el));
 function bump2(el){el.classList.remove('boing');void el.offsetWidth;el.classList.add('boing')}
-const VERSION='2.6';
-setTimeout(()=>{const v=store.get('sp_ver',null);store.set('sp_ver',VERSION);if(v&&v!==VERSION)toast('Updated to v'+VERSION+': works fully offline, new launch screen, sideways play')},2600);
+const VERSION='2.7';
+setTimeout(()=>{const v=store.get('sp_ver',null);store.set('sp_ver',VERSION);if(v&&v!==VERSION)toast('Updated to v'+VERSION+': menu fixes')},2600);
 (()=>{let top=true;try{top=window.top===window.self}catch(e){top=false}
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   if(!top||standalone||store.get('sp_hint_x',false))return;
