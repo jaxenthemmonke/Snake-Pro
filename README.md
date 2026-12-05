@@ -75,24 +75,6 @@ Settings are saved automatically on the current browser/device.
 
 ## 🚀 Running locally
 
-1. Extract the project ZIP or download the repository.
-2. Open a terminal in the `snake-pro` directory containing `index.html`.
-3. Start a local HTTP server using Python 3:
-
-   ```bash
-   python -m http.server 8000
-   ```
-
-   On Windows, `py -m http.server 8000` is another option.
-
-4. Open [https://jaxenthemmonke.github.io/Snake-Pro/] in your browser.
-
-The game uses plain HTML, CSS, and JavaScript. A local server is recommended over opening the HTML file directly because service workers and some browser APIs require a supported secure context.
-
-### Hosting
-
-Upload the contents of the project directory to a static HTTPS host, such as GitHub Pages. Keep the filenames and asset directories intact. No application server is required for the core game.
-
 ### Installing on a phone
 
 - **iPhone / iPad:** Open the hosted game in Safari, tap Share, then Add to Home Screen.
@@ -100,13 +82,9 @@ Upload the contents of the project directory to a static HTTPS host, such as Git
 
 Once the service worker has successfully cached the core assets, the game can be played offline. Online services still require internet access.
 
-## 🏆 Achievements and leaderboards
+## 🏆 Achievements
 
 Earn trophies by reaching score milestones, collecting golden apples, maintaining combos, mastering different modes, and completing lifetime challenges. Some trophies are secret.
-
-Personal scores and statistics are stored locally. An optional Supabase-powered leaderboard is implemented in the source, with up to 50 entries per mode, but **is disabled in this distribution**.
-
-To enable it, a developer must configure `LB_URL` and `LB_KEY` in `index.html` using a Supabase project URL and public anon/publishable key. The backend must also provide the expected `leaderboard` endpoint and `submit_score` RPC, with appropriate access controls. Backend schema and policies are not included in this archive. Never embed a service-role key in the client. The included client-side scoring is not a cheat-resistant competitive scoring system.
 
 ## 🔧 Technical overview
 
