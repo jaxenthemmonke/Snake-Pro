@@ -85,7 +85,7 @@ Settings are saved automatically on the current browser/device.
 
    On Windows, `py -m http.server 8000` is another option.
 
-4. Open [http://localhost:8000](http://localhost:8000) in your browser.
+4. Open [https://jaxenthemmonke.github.io/Snake-Pro/] in your browser.
 
 The game uses plain HTML, CSS, and JavaScript. A local server is recommended over opening the HTML file directly because service workers and some browser APIs require a supported secure context.
 
