@@ -154,6 +154,7 @@ input[type=range]{width:min(170px,40vw);accent-color:var(--skin);height:32px}
 .namerow{display:flex;gap:8px;max-width:520px;width:100%;margin:12px auto 0}
 .namerow input{flex:1;min-height:48px;border-radius:12px;border:2px solid transparent;background:var(--card);color:var(--ink);font:600 16px Rubik,sans-serif;padding:0 14px}
 .namerow input:focus{outline:none;border-color:var(--skin)}
+.namerow.inrow{margin:0;max-width:none}.namerow.inrow input{background:var(--card2);min-height:44px}.namerow.inrow button{min-height:44px}
 .namerow button{background:var(--skin);color:#13240f;font-weight:800;border-radius:12px;padding:0 18px;min-height:48px}
 #lbList{list-style:none;margin:12px auto 0;padding:0;max-width:520px;width:100%;background:var(--card);border-radius:18px;overflow:hidden}
 #lbList li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #ffffff10;min-height:54px}
@@ -172,6 +173,13 @@ input[type=range]{width:min(170px,40vw);accent-color:var(--skin);height:32px}
 .stat b.bump{animation:bump .28s cubic-bezier(.3,1.8,.5,1)}@keyframes bump{40%{transform:scale(1.35);color:var(--skin)}}
 #trophy{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translate(-50%,calc(-100% - env(safe-area-inset-top) - 30px));visibility:hidden;z-index:45;display:flex;align-items:center;gap:12px;
   background:var(--card);color:var(--ink);padding:10px 18px 10px 12px;border-radius:16px;box-shadow:0 10px 30px #0007,inset 0 0 0 2px #ffc93c;transition:transform .45s cubic-bezier(.3,1.4,.5,1),visibility 0s .45s;pointer-events:none;max-width:92vw}
+#loser{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#000c;padding:24px;opacity:0;transition:opacity .2s}
+#loser.show{opacity:1}#loser[hidden]{display:none}
+#loser .card{background:#fff8e6;border-radius:28px;padding:22px 20px 26px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 60px #000a;transform:scale(.6) rotate(-6deg);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+#loser.show .card{transform:scale(1) rotate(-2deg)}
+#loser svg{width:100%;height:auto;display:block}
+#loser h2{font-family:'Rubik Mono One',Rubik,sans-serif;font-size:28px;letter-spacing:-1px;word-spacing:-.35em;line-height:1.1;color:#e8402f;margin:8px 0 6px;text-shadow:0 3px 0 #0002}
+#loser p{color:#6b5a3a;font-size:15px;font-weight:600}
 #trophy.show{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.3,1.4,.5,1),visibility 0s}
 #trophy small{display:block;font-size:13px;color:#ffc93c;font-weight:600}#trophy b{font-size:16px}
 .cup{width:34px;height:34px;flex:none}
@@ -288,7 +296,7 @@ input[type=range]{width:min(170px,40vw);accent-color:var(--skin);height:32px}
     <button class="sec" id="mset">Settings</button>
     <div class="mrow"><button class="sec" id="mlb">Leaderboard</button><button class="sec" id="mst">Trophies</button><button class="sec" id="mhow">How to play</button></div>
   </div>
-  <div class="ver">v2.7</div>
+  <div class="ver">v2.8</div>
 </section>
 
 <section class="screen" id="game" hidden>
@@ -325,6 +333,9 @@ input[type=range]{width:min(170px,40vw);accent-color:var(--skin);height:32px}
 
 <section class="screen" id="settings" hidden>
   <div class="shead"><h1>Settings</h1><button class="done" id="sdone">Done</button></div>
+  <div class="group"><h3>Profile</h3><div class="rows">
+    <div class="row" style="display:block"><form class="namerow inrow" id="nameForm"><input id="setName" maxlength="16" placeholder="Your name" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your name"><button type="submit">Save</button></form></div>
+  </div></div>
   <div class="group"><h3>Sound</h3><div class="rows">
     <div class="row"><span>Sound effects</span><button class="tog" role="switch" data-k="sfx" aria-label="Sound effects"></button></div>
     <div class="row"><span>Effects volume</span><input type="range" min="0" max="1" step="0.05" id="vol" aria-label="Effects volume"></div>
@@ -427,6 +438,19 @@ input[type=range]{width:min(170px,40vw);accent-color:var(--skin);height:32px}
   <button class="btn" id="forgotClose">Cancel</button>
 </div></section>
 <div id="toast"></div>
+<div id="loser" hidden role="dialog" aria-label="You're a loser"><div class="card">
+<svg viewBox="0 0 300 220" aria-hidden="true">
+<ellipse cx="150" cy="204" rx="110" ry="10" fill="#0002"/>
+<path d="M40 190 Q40 150 90 150 L170 150 Q210 150 210 110 L210 80" fill="none" stroke="#7fb52c" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 190 Q40 150 90 150 L170 150 Q210 150 210 110 L210 80" fill="none" stroke="#c8f25a" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2,-3)"/>
+<circle cx="210" cy="72" r="40" fill="#7fb52c"/><circle cx="208" cy="69" r="34" fill="#c8f25a"/>
+<path d="M188 52 l14 8 M232 52 l-14 8" stroke="#2c3a12" stroke-width="5" stroke-linecap="round"/>
+<circle cx="195" cy="68" r="7" fill="#fff"/><circle cx="223" cy="68" r="7" fill="#fff"/><circle cx="195" cy="70" r="3.5" fill="#111"/><circle cx="223" cy="70" r="3.5" fill="#111"/>
+<path d="M196 96 q13 -12 26 0" fill="none" stroke="#2c3a12" stroke-width="5" stroke-linecap="round"/>
+<path d="M190 78 q-5 12 0 16 q5 -4 0 -16z" fill="#5cc0ff"/>
+<g transform="translate(70 30) rotate(-10)"><rect x="0" y="0" width="54" height="70" rx="8" fill="#ffd34d" stroke="#c08a10" stroke-width="4"/><path d="M16 14 V54 H40" fill="none" stroke="#e8402f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
+<h2>YOU’RE A<br>LOSER</h2><p>Tap anywhere to go back</p></div></div>
 <div id="trophy" aria-live="polite"><svg class="cup" viewBox="0 0 36 36" aria-hidden="true"><path d="M10 5h16v8a8 8 0 0 1-16 0z" fill="#ffc93c"/><path d="M10 8H5a5 5 0 0 0 6 7M26 8h5a5 5 0 0 1-6 7" fill="none" stroke="#e8a200" stroke-width="2.5"/><path d="M15 20h6v5h-6z" fill="#e8a200"/><rect x="11" y="25" width="14" height="5" rx="2" fill="#c98a00"/><path d="M14 8v5" stroke="#fff6" stroke-width="2.5" stroke-linecap="round"/></svg><span><small>Trophy unlocked</small><b id="trophyN"></b></span></div>
 
 
@@ -788,8 +812,8 @@ $('mst').onclick=()=>{paintStats();show('stats')};$('stdone').onclick=()=>show('
 /* ---------------- LOGO BOUNCE, INSTALL HINT, WHAT'S NEW ---------------- */
 for(const el of document.querySelectorAll('.logo'))el.addEventListener('click',()=>bump2(el));
 function bump2(el){el.classList.remove('boing');void el.offsetWidth;el.classList.add('boing')}
-const VERSION='2.7';
-setTimeout(()=>{const v=store.get('sp_ver',null);store.set('sp_ver',VERSION);if(v&&v!==VERSION)toast('Updated to v'+VERSION+': menu fixes')},2600);
+const VERSION='2.8';
+setTimeout(()=>{const v=store.get('sp_ver',null);store.set('sp_ver',VERSION);if(v&&v!==VERSION)toast('Updated to v'+VERSION+': you can now set your name in Settings')},2600);
 (()=>{let top=true;try{top=window.top===window.self}catch(e){top=false}
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   if(!top||standalone||store.get('sp_hint_x',false))return;
@@ -849,9 +873,20 @@ async function lbAfterGame(sc){if(!lbOn())return;const R=$('ovR');
   try{await lbSync();const rows=await lbTop(cfg.mode),i=rows.findIndex(r=>r.player_tag===myTag());
     if(state==='over'&&i>=0)R.textContent='You’re #'+(i+1)+' on the '+({classic:'Classic',wrap:'No walls',turbo:'Turbo',rocks:'Obstacles'}[cfg.mode])+' leaderboard'}catch(e){}}
 
-/* ---------------- SECRET TRIGGER: 5 taps on any "snake: pro" title within 5 s ---------------- */
+/* ---------------- JOKE: 5 taps on any "snake: pro" title within 5 s shows the loser card ---------------- */
+function showLoser(){const L=$('loser');if(!L.hidden)return;L.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>L.classList.add('show')));
+  try{sfx.goldGone();tone(330,.25,'square',.4,0,.2);tone(311,.25,'square',.4,0,.45);tone(294,.6,'square',.4,220,.7)}catch(e){}}
+$('loser').onclick=()=>{const L=$('loser');L.classList.remove('show');setTimeout(()=>L.hidden=true,200)};
+/* ---------------- SECRET: type "vault" as your name in Settings ---------------- */
+function nameSubmit(){const i=$('setName'),v=i.value.trim();
+  if(v.toLowerCase()==='vault'){i.value=myName;i.blur();enterVault();return}
+  if(!v){i.value=myName;return}
+  if(v!==myName){myName=v;store.set('sp_name',v);if($('lbName'))$('lbName').value=v;toast('Name saved');sfx.click()}i.blur()}
+$('nameForm').onsubmit=e=>{e.preventDefault();nameSubmit()};
+$('setName').addEventListener('change',nameSubmit);
+$('setName').value=myName;
 let taps=[];
-for(const el of document.querySelectorAll('.secret'))el.addEventListener('click',()=>{const t=Date.now();taps=taps.filter(x=>t-x<5000);taps.push(t);if(taps.length>=5){taps=[];pauseGame();enterVault()}});
+for(const el of document.querySelectorAll('.secret'))el.addEventListener('click',()=>{const t=Date.now();taps=taps.filter(x=>t-x<5000);taps.push(t);if(taps.length>=5){taps=[];pauseGame();showLoser()}});
 
 /* ---------------- BACK BUTTON (Android back / back swipe) ----------------
    Each level you go into (a screen, the vault, the photo viewer, a sheet) adds
